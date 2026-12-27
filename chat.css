@@ -1,0 +1,181 @@
+
+/* MezunNet chatbot - bağımsız tasarım */
+
+#chatbot-widget,
+#chatbot-widget * {
+    box-sizing: border-box;
+}
+
+#chatbot-widget {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 99999;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#chatbot-toggle {
+    width: 68px;
+    height: 68px;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2457d6, #173b83);
+    color: white;
+    font-size: 34px;
+    cursor: pointer;
+    box-shadow: 0 5px 22px rgba(23, 59, 131, .35);
+    transition: transform .2s;
+}
+
+#chatbot-toggle:hover {
+    transform: scale(1.08);
+}
+
+#chatbot-window {
+    position: absolute;
+    right: 75px;
+    bottom: 65px;
+    width: 370px;
+    height: 510px;
+    max-height: calc(100vh - 120px);
+    background: #fff;
+    border: 1px solid #e4e9f2;
+    border-radius: 20px;
+    box-shadow: 0 12px 45px rgba(23, 59, 131, .22);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+#chatbot-window[hidden] {
+    display: none !important;
+}
+
+#chatbot-header {
+    min-height: 76px;
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #2457d6, #173b83);
+    color: white;
+}
+
+#chatbot-header strong {
+    display: block;
+    font-size: 17px;
+}
+
+#chatbot-header small {
+    display: block;
+    margin-top: 5px;
+    color: #dbe5ff;
+    font-size: 12px;
+}
+
+#chatbot-close {
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+#chatbot-messages {
+    flex: 1;
+    min-height: 0;
+    padding: 17px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #f5f7fc;
+}
+
+#chatbot-widget .chatbot-message {
+text-align: left !important;
+    max-width: 86%;
+    padding: 12px 15px;
+    border-radius: 15px;
+    font-size: 14px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+#chatbot-widget .chatbot-message.bot {
+    align-self: flex-start;
+    background: white;
+    color: #18243a;
+    border: 1px solid #e4e9f2;
+    border-bottom-left-radius: 4px;
+}
+
+#chatbot-widget .chatbot-message.user {
+    align-self: flex-end;
+    background: #2457d6;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+#chatbot-form {
+    display: flex;
+    gap: 9px;
+    padding: 13px;
+    background: white;
+    border-top: 1px solid #e4e9f2;
+}
+
+#chatbot-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #dce4f2;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+}
+
+#chatbot-input:focus {
+    border-color: #2457d6;
+}
+
+#chatbot-send {
+    padding: 11px 15px;
+    border: none;
+    border-radius: 10px;
+    background: #2457d6;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#chatbot-send:hover {
+    background: #173b83;
+}
+
+#chatbot-send:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    #chatbot-widget {
+        right: 16px;
+        bottom: 18px;
+    }
+
+    #chatbot-window {
+        position: fixed;
+        right: 10px;
+        bottom: 95px;
+        width: calc(100vw - 20px);
+        height: min(510px, calc(100vh - 120px));
+    }
+}
+/* Chatbot simgesini WhatsApp butonunun üzerine taşı */
+#chatbot-toggle {
+    position: absolute !important;
+    right: 0 !important;
+    bottom: 60px !important;
+}

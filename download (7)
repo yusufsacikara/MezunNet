@@ -1,0 +1,6 @@
+config/ai_key.php
+config/mail.php
+vendor/
+uploads/*/*
+!uploads/*/.gitkeep
+!uploads/*/.htaccess

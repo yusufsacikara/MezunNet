@@ -1,0 +1,22 @@
+RewriteEngine On
+RewriteBase /mezunlar_portali/
+
+# Mevcut dosya ve klasörlere dokunma
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Sayfa yönlendirmeleri
+RewriteRule ^anasayfa/?$ index.php [L,QSA]
+RewriteRule ^giris-yap/?$ login.php [L,QSA]
+RewriteRule ^kayit-ol/?$ register.php [L,QSA]
+RewriteRule ^mentorlar/?$ mentors.php [L,QSA]
+RewriteRule ^etkinlikler/?$ events.php [L,QSA]
+RewriteRule ^profil/?$ profile.php [L,QSA]
+RewriteRule ^talepler/?$ requests.php [L,QSA]
+
+# Admin sayfaları
+RewriteRule ^admin/panel/?$ admin/dashboard.php [L,QSA]
+RewriteRule ^admin/etkinlikler/?$ admin/events.php [L,QSA]
+
+RewriteRule ^profile/?$ profile.php [L,QSA]
+RewriteRule ^logout/?$ logout.php [L,QSA]
